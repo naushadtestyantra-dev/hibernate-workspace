@@ -1,0 +1,12 @@
+package com.ty.jdbc_first;
+
+import java.sql.Connection;
+
+public class TestConnectionPool {
+	public static void main(String[] args) {
+		Connection con=ImplementationConnectionPool.getConnection(); 
+		System.out.println(con);
+	}   
+	
+
+}

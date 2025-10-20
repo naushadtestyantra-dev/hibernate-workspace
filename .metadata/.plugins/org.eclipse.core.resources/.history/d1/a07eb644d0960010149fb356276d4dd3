@@ -1,0 +1,24 @@
+package com.ty.student_management_system.controller;
+
+import com.ty.student_management_system.dao.StudentDao;
+import com.ty.student_management_system.entity.Student;
+
+public class StudentController{
+	public static void main(String[] args) {
+		Student std= new Student();
+		StudentDao dao = new StudentDao();
+		std.setSid(101);
+		std.setName("arzu");
+		std.setEmail("arzu@gmail.com");
+		std.setGender("gender");
+		
+		
+		boolean b =dao.insertStudent(std);
+		if(b) {
+			System.out.println("data is inserted...");
+		}else {
+			System.out.println("data is not inserted..."); 
+		}
+	}
+
+}

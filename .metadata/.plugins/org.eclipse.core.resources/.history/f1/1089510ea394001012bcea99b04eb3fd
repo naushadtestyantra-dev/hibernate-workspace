@@ -1,0 +1,14 @@
+package com.ty.jdbc_first;
+
+public class SaveProduct {
+	public static void main(String[] args) {
+		try {
+			//step 1:load or register driver
+			Class.forName("org.postrgres.Driver");
+			System.out.println("class is loaded....");
+		}catch(ClassNotFoundException e) {
+			e.printStackTrace();
+		}
+	}
+
+}

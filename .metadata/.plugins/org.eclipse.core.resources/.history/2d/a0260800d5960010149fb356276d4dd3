@@ -1,0 +1,53 @@
+package com.ty.student_management_system.dao;
+
+import java.sql.Connection;
+import java.sql.PreparedStatement;
+import java.sql.SQLException;
+
+import com.ty.student_management_system.connection.GetConnectionObject;
+import com.ty.student_management_system.entity.Student;
+
+public class StudentDao {
+	public boolean insertStudent(Student std) {
+		Connection con = GetConnectionObject.getConnection();
+
+		String sql = "INSERT INTO student VALUES(?,?,?,?)";
+
+		try {
+			PreparedStatement pstm = con.prepareStatement(sql);
+			pstm.setInt(1, std.getSid());
+			pstm.setString(2, std.getName());
+			pstm.setString(3, std.getEmail());
+			pstm.setString(4, std.getGender());
+
+			int b = pstm.executeUpdate();
+			return b > 0;
+		} catch (SQLException e) {
+
+			e.printStackTrace();
+		}
+
+		return false;
+
+	}
+	
+	public boolean updateStudent(int sid,String name) {
+		Connection con =GetConnectionObject.getConnection();
+		String sql ="UPDATE student set name=? where sid=?";
+		
+		try {
+			PreparedStatement pstm=con.prepareStatement(sql);
+			pstm.setString(1, name);
+			pstm.setInt(2, sid);
+			
+			int b =pstm.executeUpdate();
+			return b>0;
+		} catch (SQLException e) {
+			
+			e.printStackTrace();
+		}
+		
+		return false;
+	}
+
+}

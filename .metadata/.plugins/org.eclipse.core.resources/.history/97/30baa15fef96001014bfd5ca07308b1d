@@ -1,0 +1,18 @@
+package com.ty.junit_project;
+
+import static org.junit.jupiter.api.Assertions.*;
+
+import org.junit.jupiter.api.Test;
+
+class CalculatorAppTest {
+	 CalculatorApp ca = new CalculatorApp(); 
+  @Test
+  void add() {
+	
+	int inp1=10;
+	int inp2=1;
+	int expected=20;
+	assertEquals(expected, ca.add(inp1, inp2));
+  }
+
+}

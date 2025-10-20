@@ -1,0 +1,31 @@
+package com.ty.student_management_system.dao;
+
+import java.sql.Connection;
+import java.sql.PreparedStatement;
+import java.sql.SQLException;
+
+import com.ty.student_management_system.connection.GetConnectionObject;
+import com.ty.student_management_system.entity.Student;
+
+public class StudentDao {
+	public boolean insertStudent(Student std) {
+		Connection con=GetConnectionObject.getConnection();
+		String sql ="INSERT INTO student VALUES(?,?,?,?)";
+		
+		try {
+			PreparedStatement pstm=con.prepareStatement(sql);
+			int b =pstm.executeUpdate();
+			return b>0;
+		} catch (SQLException e) {
+			
+			e.printStackTrace();
+		}
+		
+		return false;
+		
+	}
+		
+		
+	
+
+}

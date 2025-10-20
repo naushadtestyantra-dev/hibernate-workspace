@@ -1,0 +1,3 @@
+user=postgres
+password_db=test
+url=jdbc:postgresql://localhost:5433/shop

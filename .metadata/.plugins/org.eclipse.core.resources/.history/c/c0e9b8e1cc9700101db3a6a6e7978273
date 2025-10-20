@@ -1,0 +1,26 @@
+package com.ty.student_management_system.dao;
+
+import static org.junit.jupiter.api.Assertions.*;
+
+import org.junit.jupiter.api.Test;
+
+import com.ty.student_management_system.entity.Student;
+
+class StudentDaoTest {
+
+	@Test
+	void saveStudent() {
+		Student std = new Student();
+		std.setSid(907);
+		std.setName("Naushad");
+		std.setEmail("n@gmail.com");
+		std.setGender("male");
+		
+		StudentDao dao = new StudentDao();
+		
+		//assertEquals(true, dao.insertStudent(std));
+		assertTrue(dao.insertStudent(std));
+		
+	}
+
+}

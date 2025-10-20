@@ -1,0 +1,5 @@
+package com.ty.student_management_system.entity;
+
+public class Student {
+
+}
